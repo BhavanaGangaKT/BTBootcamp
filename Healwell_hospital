@@ -1,0 +1,105 @@
+# ================================
+# HealWell Care Hospital Billing
+
+
+# Level 7: Admin sets services of the day
+services = ["General Consultation", "Blood Test", "Covid Test", "X-Ray", "CT Scan", "MRI"]
+costs = [500, 300, 800, 1500, 4000, 7000]
+
+# ---------- Level 1: Patient details (Validated) ----------
+while True:
+    name = input("Enter Patient Name: ").strip()
+    if name.isalpha() or " " in name:
+        break
+    print("Invalid name. Enter alphabets only.")
+
+while True:
+    try:
+        age = int(input("Enter Age: "))
+        if age > 0:
+            break
+        else:
+            print("Age must be positive.")
+    except:
+        print("Invalid age. Enter a number.")
+
+while True:
+    gender = input("Enter Gender (Male/Female/Other): ").strip().lower()
+    if gender in ["male", "female", "other"]:
+        gender = gender.capitalize()
+        break
+    print("Invalid gender.")
+
+while True:
+    contact = input("Enter Contact Number: ")
+    if contact.isdigit() and len(contact) == 10:
+        break
+    print("Invalid contact number. Enter 10 digits.")
+
+# ---------- Level 2: Display services ----------
+print("\nAvailable Services:")
+for i in range(len(services)):
+    print(f"{i+1}. {services[i]}")
+
+# ---------- Service selection validation ----------
+while True:
+    try:
+        choices = list(map(int, input("\nEnter service numbers separated by space: ").split()))
+        valid = True
+        for ch in choices:
+            if ch < 1 or ch > len(services):
+                valid = False
+        if valid and len(choices) > 0:
+            break
+        else:
+            print("Invalid service number.")
+    except:
+        print("Enter numbers only.")
+
+selected_services = []
+selected_costs = []
+
+# ---------- Level 3: Fetch selected services and costs ----------
+for choice in choices:
+    selected_services.append(services[choice - 1])
+    selected_costs.append(costs[choice - 1])
+
+# ---------- Level 4: Calculate subtotal ----------
+subtotal = sum(selected_costs)
+
+# ---------- Level 8: Apply discounts ----------
+discount = 0
+
+if age >= 60:
+    discount += subtotal * 0.10
+
+if subtotal > 5000:
+    discount += (subtotal - discount) * 0.05
+
+discounted_amount = subtotal - discount
+
+# ---------- Level 5: Apply GST ----------
+gst = discounted_amount * 0.18
+grand_total = discounted_amount + gst
+
+# ---------- Level 6: Generate Invoice ----------
+print("\n-----------------------------------------------")
+print("HealWell Care Hospital")
+print("Patient Invoice")
+print("-----------------------------------------------")
+print("Patient Information:")
+print(f"Name: {name}")
+print(f"Age: {age}")
+print(f"Gender: {gender}")
+print(f"Contact: {contact}")
+
+print("\nServices Availed:")
+for i in range(len(selected_services)):
+    print(f"{i+1}. {selected_services[i]}: ₹{selected_costs[i]}")
+
+print(f"\nSubtotal: ₹{subtotal}")
+print(f"Discount: ₹{discount:.2f}")
+print(f"GST (18%): ₹{gst:.2f}")
+print(f"Grand Total: ₹{grand_total:.2f}")
+print("Thank you for choosing HealWell Care Hospital!")
+print("-----------------------------------------------")
